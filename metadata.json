@@ -1,0 +1,6 @@
+{
+  "name": "Marigold Palms",
+  "description": "A warm vintage holiday resort postcard album showcasing stays, sunlit days, quiet rooms, and easy booking requests at Marigold Palms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

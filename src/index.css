@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF4E6;
+  --color-cream-deep: #F3E9D2;
+  --color-plum: #3A2530;
+  --color-plum-soft: #563B48;
+  --color-plum-muted: #725563;
+  --color-coral: #D9603B;
+  --color-coral-dark: #BA4A28;
+  --color-seafoam: #BFE0D2;
+  --color-apricot: #F6BE98;
+  --color-butter: #F5DC8C;
+  --color-linen-blush: #EBD5CF;
+  --color-rule: rgba(58, 37, 48, 0.16);
+  --color-rule-light: rgba(251, 244, 230, 0.18);
+
+  --font-display: "Fraunces", Georgia, Cambria, serif;
+  --font-script: "Sacramento", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FBF4E6;
+    color: #3A2530;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #FBF4E6;
+    color: #3A2530;
+    overflow-x: clip;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9603B;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, Cambria, serif;
+    text-wrap: balance;
+  }
+}
+
+/* Custom thin scrollbar: cream track, coral thumb */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF4E6;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D9603B;
+  border-radius: 4px;
+  border: 2px solid #FBF4E6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #BA4A28;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #D9603B #FBF4E6;
+  }
+}
+
+/* Fluid edge gutter: full-width layout with clamp padding */
+.gutter {
+  padding-inline: clamp(16px, 4vw, 80px);
+}
+
+/* Hide native scrollbar on horizontal touch carousels while preserving scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Postcard paper texture hairline shadow */
+.postcard-shadow {
+  box-shadow: 0 10px 30px -12px rgba(58, 37, 48, 0.22), 0 2px 6px rgba(58, 37, 48, 0.08);
+}
+
+.postcard-shadow-dark {
+  box-shadow: 0 18px 40px -16px rgba(15, 8, 12, 0.55);
+}
+
+/* Subtle range input styling */
+input[type="range"].coral-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(58, 37, 48, 0.16);
+  height: 3px;
+  border-radius: 2px;
+}
+input[type="range"].coral-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #D9603B;
+  border: 2px solid #FBF4E6;
+  box-shadow: 0 1px 4px rgba(58, 37, 48, 0.3);
+  cursor: pointer;
+}
+input[type="range"].coral-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #D9603B;
+  border: 2px solid #FBF4E6;
+  box-shadow: 0 1px 4px rgba(58, 37, 48, 0.3);
+  cursor: pointer;
+}
+
+/* Strict zero-animation fallback for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Subtle underline hover on editorial nav links */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background-color: #D9603B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Subtle CSS grain overlay for vintage paper warmth (very subtle, zero contrast hit) */
+.paper-grain {
+  background-image: radial-gradient(rgba(58, 37, 48, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Marigold slow drift helper */
+@keyframes birdFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird-float {
+    animation: none !important;
+  }
+}
